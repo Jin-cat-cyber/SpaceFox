@@ -92,6 +92,8 @@
     <ClCompile Include="src\WarpDebris.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\..\OpenGL_Learning\OpenGL_Learning\res\shader\StarShader\StarList\star_glow_frag.shader" />
+    <None Include="..\..\OpenGL_Learning\OpenGL_Learning\res\shader\StarShader\StarList\star_glow_ver.shader" />
     <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_frag.shader" />
     <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_ver.shader" />
     <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\deferred_lighting_frag.shader" />
@@ -188,6 +190,8 @@
     <None Include="res\shader\StarShader\StarList2.0\corona_ver.shader" />
     <None Include="res\shader\StarShader\StarList2.0\glow_frag.shader" />
     <None Include="res\shader\StarShader\StarList2.0\glow_ver.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\star_glow_frag.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\star_glow_ver.shader" />
     <None Include="res\shader\StarShader\star_frag.shader" />
     <None Include="res\shader\StarShader\star_ver.shader" />
   </ItemGroup>

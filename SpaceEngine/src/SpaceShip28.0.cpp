@@ -204,8 +204,8 @@ int main()
         "res/shader/StarShader/StarList2.0/corona_frag2.0.shader");
     Shader sunCoronaShader("res/shader/StarShader/StarList2.0/corona_quad_ver.shader",
         "res/shader/StarShader/StarList2.0/corona_quad_frag2.0.shader");
-    Shader sunGlowShader("res/shader/StarShader/StarList/star_glow_ver.shader",
-        "res/shader/StarShader/StarList/star_glow_frag.shader");
+    Shader sunGlowShader("res/shader/StarShader/StarList2.0/star_glow_ver.shader",
+        "res/shader/StarShader/StarList2.0/star_glow_frag.shader");
     Shader sunVolShader("res/shader/00_SpaceShip/Stellar_Volumetric/sun_vol_ver.shader",
         "res/shader/00_SpaceShip/Stellar_Volumetric/sun_vol_2DN_frag.shader");
 

@@ -324,5 +324,9 @@
     <None Include="res\shader\StarShader\StarList2.0\corona_ver.shader" />
     <None Include="res\shader\StarShader\StarList2.0\glow_frag.shader" />
     <None Include="res\shader\StarShader\StarList2.0\glow_ver.shader" />
+    <None Include="..\..\OpenGL_Learning\OpenGL_Learning\res\shader\StarShader\StarList\star_glow_ver.shader" />
+    <None Include="..\..\OpenGL_Learning\OpenGL_Learning\res\shader\StarShader\StarList\star_glow_frag.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\star_glow_frag.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\star_glow_ver.shader" />
   </ItemGroup>
 </Project>
