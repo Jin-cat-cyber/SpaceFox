@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Camera.h" />
+    <ClInclude Include="src\Camera_ver2.h" />
+    <ClInclude Include="src\Debug_Shader.h" />
+    <ClInclude Include="src\ForwardPbr.h" />
+    <ClInclude Include="src\Globals.h" />
+    <ClInclude Include="src\InitPBR.h" />
+    <ClInclude Include="src\Mesh.h" />
+    <ClInclude Include="src\MeshTypes.h" />
+    <ClInclude Include="src\Model.h" />
+    <ClInclude Include="src\PbrMesh.h" />
+    <ClInclude Include="src\PbrModel.h" />
+    <ClInclude Include="src\PhysicsSelfTest.h" />
+    <ClInclude Include="src\PostProcess.h" />
+    <ClInclude Include="src\Procedural.h" />
+    <ClInclude Include="src\Shader.h" />
+    <ClInclude Include="src\Skybox.h" />
+    <ClInclude Include="src\SMAA.h" />
+    <ClInclude Include="src\Spaceship.h" />
+    <ClInclude Include="src\SpaceShipWarp.h" />
+    <ClInclude Include="src\Spaceship_last1.0.h" />
+    <ClInclude Include="src\Sun.h" />
+    <ClInclude Include="src\TAA.h" />
+    <ClInclude Include="src\Warp.h" />
+    <ClInclude Include="src\WarpDebris.h" />
+    <ClInclude Include="src\WarpPillar.h" />
+    <ClInclude Include="src\WarpSC.h" />
+    <ClInclude Include="src\WarpSCSelfTest.h" />
+    <ClInclude Include="src\WarpSelfTest.h" />
+    <ClInclude Include="src\WarpShock.h" />
+    <ClInclude Include="src\WarpTuning.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Camera.cpp" />
+    <ClCompile Include="src\Camera_ver2.cpp" />
+    <ClCompile Include="src\Debug_Shader.cpp" />
+    <ClCompile Include="src\DeferredShading.cpp" />
+    <ClCompile Include="src\ForwardPbr.cpp" />
+    <ClCompile Include="src\FPS_Ship.cpp" />
+    <ClCompile Include="src\glad.c" />
+    <ClCompile Include="src\InitPBR.cpp" />
+    <ClCompile Include="src\Mesh.cpp" />
+    <ClCompile Include="src\Model.cpp" />
+    <ClCompile Include="src\PbrMesh.cpp" />
+    <ClCompile Include="src\PbrModel.cpp" />
+    <ClCompile Include="src\PostProcess.cpp" />
+    <ClCompile Include="src\Procedural.cpp" />
+    <ClCompile Include="src\Shader.cpp" />
+    <ClCompile Include="src\Skybox.cpp" />
+    <ClCompile Include="src\SMAA.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip20.0.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip21.0.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip22.0.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip22.A.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip23.0.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip23.A.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip24.0.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip24.A.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip24.B.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip24.C.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip24.D.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip24.E.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip25.0.cpp" />
+    <ClCompile Include="src\SpaceShip\SpaceShip26.0.cpp" />
+    <ClCompile Include="src\SpaceShip27.0.cpp" />
+    <ClCompile Include="src\SpaceShip27.A.cpp" />
+    <ClCompile Include="src\SpaceShip27.B.cpp" />
+    <ClCompile Include="src\SpaceShip28.0.cpp" />
+    <ClCompile Include="src\SpaceShip28.A.cpp" />
+    <ClCompile Include="src\SpaceShipWarp.cpp" />
+    <ClCompile Include="src\Sun.cpp" />
+    <ClCompile Include="src\WarpDebris.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\deferred_lighting_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\deferred_lighting_frag_vsm.shader" />
+    <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\deferred_lighting_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\defer_light_ssao_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\defer_light_ssao_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\defer_light_ssao_frag3.0.shader" />
+    <None Include="res\shader\00_SpaceShip\depth_point3.0\depth_point_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\depth_point3.0\depth_point_geo.shader" />
+    <None Include="res\shader\00_SpaceShip\depth_point3.0\depth_point_ver2.2.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\Planet\planet_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\Planet\planet_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\Planet\planet_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\SpaceShip\spaceship_frag5.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\SpaceShip\spaceship_ver5.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\spaceship_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\spaceship_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\spaceship_frag3.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\spaceship_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\spaceship_ver3.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\WarpSC\spaceship_frag4.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Forward_Shading\WarpSC\spaceship_ver4.0.shader" />
+    <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_asteroid_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_asteroid_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_asteroid_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_asteroid_ver2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_planet_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_planet_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_planet_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\SMAA\smaa_blend_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\SMAA\smaa_edge_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\SMAA\smaa_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\SSAO\defer_light_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\SSAO\defer_light_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\SSAO\ssao_Blur_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\SSAO\ssao_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Ring2.0\ring_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Ring2.0\ring_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Ring2.0\ring_frag3.0.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Ring2.0\ring_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Volumetric\sun_vol_0DN_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Volumetric\sun_vol_2DN_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Volumetric\sun_vol_3DN_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Stellar_Volumetric\sun_vol_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\debris\warp_debris_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\debris\warp_debris_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\ghost\warp_ghost_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\ghost\warp_ghost_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\ghost\warp_ghost_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shell\warp_shell_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shell\warp_shell_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shock\warp_shock_distort_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shock\warp_shock_distort_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shock\warp_shock_distort_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shock\warp_shock_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shock\warp_shock_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\shock\warp_shock_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\wire\warp_wire_frag2.0.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\wire\warp_wire_geo.shader" />
+    <None Include="res\shader\00_SpaceShip\WarpSC\wire\warp_wire_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Warp\warp_flash_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Warp\warp_flash_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Warp\warp_shell_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Warp\warp_shell_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Warp\warp_wire_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Warp\warp_wire_geo.shader" />
+    <None Include="res\shader\00_SpaceShip\Warp\warp_wire_ver.shader" />
+    <None Include="res\shader\BloomShaders\blur_frag.shader" />
+    <None Include="res\shader\BloomShaders\blur_ver.shader" />
+    <None Include="res\shader\BloomShaders\bright_pass_frag.shader" />
+    <None Include="res\shader\BloomShaders\bright_pass_ver.shader" />
+    <None Include="res\shader\BloomShaders\composite_frag.shader" />
+    <None Include="res\shader\BloomShaders\composite_frag2.0.shader" />
+    <None Include="res\shader\BloomShaders\composite_ver.shader" />
+    <None Include="res\shader\LensFlareShader\lens_flare_frag.shader" />
+    <None Include="res\shader\LensFlareShader\lens_flare_ver.shader" />
+    <None Include="res\shader\SkyBoxShader\SkyBox_frag.shader" />
+    <None Include="res\shader\SkyBoxShader\SkyBox_ver.shader" />
+    <None Include="res\shader\SSAO\ssao_blur_frag.shader" />
+    <None Include="res\shader\SSAO\ssao_frag.shader" />
+    <None Include="res\shader\SSAO\ssao_geometry_frag.shader" />
+    <None Include="res\shader\SSAO\ssao_geometry_ver.shader" />
+    <None Include="res\shader\SSAO\ssao_lighting_frag.shader" />
+    <None Include="res\shader\SSAO\ssao_ver.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\core_frag.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\core_frag2.0.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\core_ver.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\corona_frag.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\corona_frag2.0.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\corona_quad_frag.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\corona_quad_frag2.0.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\corona_quad_ver.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\corona_ver.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\glow_frag.shader" />
+    <None Include="res\shader\StarShader\StarList2.0\glow_ver.shader" />
+    <None Include="res\shader\StarShader\star_frag.shader" />
+    <None Include="res\shader\StarShader\star_ver.shader" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{8b02e5d4-a6c0-4feb-928f-0ca6f388279d}</ProjectGuid>
+    <RootNamespace>SpaceEngine</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IncludePath>$(IncludePath);C:\Users\35718\Desktop\Kyle_Libs\Include</IncludePath>
+    <LibraryPath>$(LibraryPath);C:\Users\35718\Desktop\Kyle_Libs\Libs</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IncludePath>$(IncludePath);C:\Users\35718\Desktop\My_Libs\Include</IncludePath>
+    <LibraryPath>$(LibraryPath);C:\Users\35718\Desktop\My_Libs\Libs</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions);DEBUG_PHYS</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;assimp-vc143-mt.lib;assimp-vc143-mtd.lib;unit.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);glfw3.lib;opengl32.lib;assimp-vc143-mt.lib;assimp-vc143-mtd.lib;unit.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
