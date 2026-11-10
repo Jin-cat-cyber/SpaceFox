@@ -224,6 +224,9 @@
     <ClCompile Include="src\WarpDebris.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\SpaceShip29.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_asteroid_frag.shader" />
@@ -311,8 +314,6 @@
     <None Include="res\shader\SSAO\ssao_geometry_ver.shader" />
     <None Include="res\shader\SSAO\ssao_lighting_frag.shader" />
     <None Include="res\shader\SSAO\ssao_ver.shader" />
-    <None Include="res\shader\StarShader\star_frag.shader" />
-    <None Include="res\shader\StarShader\star_ver.shader" />
     <None Include="res\shader\StarShader\StarList2.0\core_frag.shader" />
     <None Include="res\shader\StarShader\StarList2.0\core_frag2.0.shader" />
     <None Include="res\shader\StarShader\StarList2.0\core_ver.shader" />

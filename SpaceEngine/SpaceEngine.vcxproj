@@ -68,6 +68,7 @@
     <ClCompile Include="src\Shader.cpp" />
     <ClCompile Include="src\Skybox.cpp" />
     <ClCompile Include="src\SMAA.cpp" />
+    <ClCompile Include="src\SpaceShip29.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip20.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip21.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip22.0.cpp" />
@@ -192,8 +193,6 @@
     <None Include="res\shader\StarShader\StarList2.0\glow_ver.shader" />
     <None Include="res\shader\StarShader\StarList2.0\star_glow_frag.shader" />
     <None Include="res\shader\StarShader\StarList2.0\star_glow_ver.shader" />
-    <None Include="res\shader\StarShader\star_frag.shader" />
-    <None Include="res\shader\StarShader\star_ver.shader" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
