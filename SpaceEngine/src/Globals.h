@@ -49,6 +49,11 @@ inline bool  specAAKeyPressed = false;
 inline bool  specAADownKeyPressed = false;
 inline bool  specAAUpKeyPressed = false;
 
+//  B 键：行星次级光源（路线 0）开关 —— 把行星当成受太阳照射的解析亮盘，
+//  给星带暗面补一层有方向、有颜色的间接光。关掉时向着色器传 0，画面与未接入逐像素一致。
+//  注意：28.A 曾把 B 键用于"亚像素实例淡出"，那一版已否决休眠；29.0 里 B 只指行星项。
+inline bool planetBounceEnabled = false;   // 默认关：先保住零号判据（与 28.0 逐像素一致）
+inline bool planetBounceKeyPressed = false;
 
 inline bool shadowKeyPressed = false;
 inline bool PCSSKeyPressed = false;

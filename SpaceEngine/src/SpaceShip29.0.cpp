@@ -146,7 +146,7 @@ int main()
 
     // 延迟着色
     Shader deferredLightingShader("res/shader/00_SpaceShip/Deferred_Shading2.0/deferred_lighting_ver.shader",
-        "res/shader/00_SpaceShip/Deferred_Shading2.0/defer_light_ssao_frag2.0.shader");
+        "res/shader/00_SpaceShip/Deferred_Shading2.0/defer_light_ssao_frag4.0.shader");
 
     // 飞船 Spaceship
     Shader spaceshipShader("res/shader/00_SpaceShip/Forward_Shading/SpaceShip/spaceship_ver5.0.shader",
@@ -856,6 +856,20 @@ int main()
         deferredLightingShader.setFloat("pointLights[0].constant", 1.0f);
         deferredLightingShader.setFloat("pointLights[0].linear", 0.0002f);
         deferredLightingShader.setFloat("pointLights[0].quadratic", 0.000005f);
+
+        // --- 行星次级光源（路线 0）---
+        // 太阳在行星处产生的辐照度；常数与上面 pointLights[0] 的三个衰减系数保持一致
+        {
+            const glm::vec3 sunColor(200.0f, 200.0f, 160.0f);
+            const float dSun = glm::length(pointSunPositions - planetPosition);
+            const float att = 1.0f / (1.0f + 0.0002f * dSun + 0.000005f * dSun * dSun);
+            deferredLightingShader.setVec3("uPlanetSunIrradiance", sunColor * att);
+        }
+        //deferredLightingShader.setFloat("uPlanetBounce", 0.0f);   // 先 0 对照，验证通过后改 1.0
+        deferredLightingShader.setFloat("uPlanetBounce", planetBounceEnabled ? 1.0f : 0.0f);
+        deferredLightingShader.setVec3("uPlanetCenter", planetPosition);
+        deferredLightingShader.setFloat("uPlanetRadius", planetRadius);
+        deferredLightingShader.setFloat("uPlanetAlbedo", 0.2f);
 
         deferredLightingShader.setFloat("shininess", 32.0f);
 
@@ -1579,6 +1593,19 @@ void processInput(GLFWwindow* window)
     {
         specAAKeyPressed = false;
     }
+
+    // 行星次级光源：B 键开关（路线 0）
+    if (glfwGetKey(window, GLFW_KEY_B) == GLFW_PRESS && !planetBounceKeyPressed)
+    {
+        planetBounceEnabled = !planetBounceEnabled;
+        std::cout << "[planet] bounce " << (planetBounceEnabled ? "on" : "off") << "\n";
+        planetBounceKeyPressed = true;
+    }
+    if (glfwGetKey(window, GLFW_KEY_B) == GLFW_RELEASE)
+    {
+        planetBounceKeyPressed = false;
+    }
+
     if (glfwGetKey(window, GLFW_KEY_LEFT_BRACKET) == GLFW_PRESS && !specAADownKeyPressed)
     {
         specAAScale = std::max(0.5f, specAAScale - 0.5f);
