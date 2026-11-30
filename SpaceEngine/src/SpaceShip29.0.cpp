@@ -34,7 +34,7 @@
 #include "SpaceShipWarp.h"
 #include "SMAA.h"
 
-//#ifdef SHIP_29_0
+#ifdef SHIP_29_0
 #include <stb_image.h>
 
 
@@ -2261,4 +2261,4 @@ void RockViewFrustumCull(GLFWwindow* window, const glm::vec3& lightPos)
 
 
 
-//#endif
+#endif

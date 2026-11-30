@@ -105,6 +105,12 @@
     <ClInclude Include="src\WarpShock.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="src\BloomMip.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BlackHoleScene.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Camera.cpp">
@@ -224,7 +230,31 @@
     <ClCompile Include="src\WarpDebris.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\BlackHole.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole2.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole4.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BloomMip.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole3.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="src\SpaceShip29.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHoleScene.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SpaceShip30.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SpaceShip31.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -328,5 +358,18 @@
     <None Include="res\shader\StarShader\StarList2.0\star_glow_frag.shader" />
     <None Include="res\shader\StarShader\StarList2.0\star_glow_ver.shader" />
     <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\defer_light_ssao_frag4.0.shader" />
+    <None Include="res\shader\01_BlackHole\fullscreen_ver.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag.shader" />
+    <None Include="res\shader\01_BlackHole\composite_frag.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag2.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag3.0.shader" />
+    <None Include="res\shader\01_BlackHole\bloom_up_frag.shader" />
+    <None Include="res\shader\BloomShaders\bloom_down_frag.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag4.0.shader" />
+    <None Include="res\shader\01_BlackHole\bloom_down_frag.shader" />
+    <None Include="res\shader\BloomShaders\bloom_up_frag.shader" />
+    <None Include="res\shader\BloomShaders\fullscreen_ver.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_frag_scene.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_ver.shader" />
   </ItemGroup>
 </Project>
