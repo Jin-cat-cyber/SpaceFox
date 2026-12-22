@@ -117,7 +117,7 @@ void BlackHole::Release()
 
 void BlackHole::Update(float dt)
 {
-    diskTime += dt;
+    diskTime += dt; // *0.1f;
 }
 
 void BlackHole::Render(Shader& lensShader, Camera_ver2& camera, const glm::mat4& projection,

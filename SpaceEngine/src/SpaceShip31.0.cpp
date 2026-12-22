@@ -36,7 +36,7 @@
 #include "BloomMip.h"
 #include "BlackHoleScene.h"
 
-//#ifdef SHIP_31_0
+#ifdef SHIP_31_0
 #include <stb_image.h>
 
 
@@ -369,7 +369,7 @@ int main()
 
     // 生成一个大型的半随机模型变换矩阵列表
     // ------------------------------------------------------------------
-    unsigned int amount = 25000;
+    unsigned int amount = 15000;
     RocksModelMatricesInit(amount, rock);
 
 
@@ -2304,4 +2304,4 @@ void RockViewFrustumCull(GLFWwindow* window, const glm::vec3& lightPos)
 
 
 
-//#endif
+#endif

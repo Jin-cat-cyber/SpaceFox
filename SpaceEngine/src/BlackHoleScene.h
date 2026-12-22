@@ -34,7 +34,7 @@ public:
 
     // ---- 盘与观感（Rs 倍数，与着色器量纲一致）----
     float diskInner = 2.7f;
-    float diskOuter = 5.0f;
+    float diskOuter = 5.5f; // 6.0
     float diskIntensity = 6.0f;
     float diskThickness = 0.25f;
     float sigma = 10.0f;

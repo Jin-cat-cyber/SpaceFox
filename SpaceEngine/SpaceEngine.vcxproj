@@ -43,6 +43,7 @@
     <ClInclude Include="src\Spaceship_last1.0.h" />
     <ClInclude Include="src\Sun.h" />
     <ClInclude Include="src\TAA.h" />
+    <ClInclude Include="src\TaaRenderer.h" />
     <ClInclude Include="src\Warp.h" />
     <ClInclude Include="src\WarpDebris.h" />
     <ClInclude Include="src\WarpPillar.h" />
@@ -53,6 +54,11 @@
     <ClInclude Include="src\WarpTuning.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\BlackHole10.0.cpp" />
+    <ClCompile Include="src\BlackHole6.0.cpp" />
+    <ClCompile Include="src\BlackHole7.0.cpp" />
+    <ClCompile Include="src\BlackHole8.0.cpp" />
+    <ClCompile Include="src\BlackHole9.0.cpp" />
     <ClCompile Include="src\BlackHoleScene.cpp" />
     <ClCompile Include="src\BlackHole3.0.cpp" />
     <ClCompile Include="src\BloomMip.cpp" />
@@ -79,6 +85,10 @@
     <ClCompile Include="src\SpaceShip29.0.cpp" />
     <ClCompile Include="src\SpaceShip30.0.cpp" />
     <ClCompile Include="src\SpaceShip31.0.cpp" />
+    <ClCompile Include="src\BlackHole5.0.cpp" />
+    <ClCompile Include="src\SpaceShip32.0.cpp" />
+    <ClCompile Include="src\SpaceShip33.0.cpp" />
+    <ClCompile Include="src\BlackHole12.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip20.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip21.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip22.0.cpp" />
@@ -100,11 +110,27 @@
     <ClCompile Include="src\SpaceShip28.A.cpp" />
     <ClCompile Include="src\SpaceShipWarp.cpp" />
     <ClCompile Include="src\Sun.cpp" />
+    <ClCompile Include="src\TaaRenderer.cpp" />
     <ClCompile Include="src\WarpDebris.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_frag.shader" />
     <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\sharpen_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_frag6.0.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_frag_debug.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\velocity_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\velocity_ver.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag12.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag9.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag7.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag5.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag6.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag8.0.shader" />
+    <None Include="res\shader\01_BlackHole\composite_frag7.0.shader" />
+    <None Include="res\shader\01_BlackHole\smaa_ver.shader" />
     <None Include="res\shader\02_BlackHole\blackhole_frag_scene.shader" />
     <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\defer_light_ssao_frag4.0.shader" />
     <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\deferred_lighting_frag.shader" />

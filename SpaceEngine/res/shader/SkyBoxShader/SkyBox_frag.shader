@@ -8,6 +8,7 @@ uniform samplerCube skybox;
 void main()
 {	   
 	FragColor = texture(skybox, TexCoords);
+	gl_FragDepth = 1.0;
 }
 
 // VER 2.0  ¶¯Ì¬Ìì¿ÕºÐ  Ê§°Ü³¢ÊÔ

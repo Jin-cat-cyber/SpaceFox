@@ -111,6 +111,9 @@
     <ClInclude Include="src\BlackHoleScene.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="src\TaaRenderer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Camera.cpp">
@@ -257,6 +260,36 @@
     <ClCompile Include="src\SpaceShip31.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\BlackHole5.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole6.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole7.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole8.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole9.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole10.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SpaceShip32.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\TaaRenderer.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SpaceShip33.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BlackHole12.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_asteroid_frag.shader" />
@@ -371,5 +404,20 @@
     <None Include="res\shader\BloomShaders\fullscreen_ver.shader" />
     <None Include="res\shader\02_BlackHole\blackhole_frag_scene.shader" />
     <None Include="res\shader\02_BlackHole\blackhole_ver.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag5.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag6.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag7.0.shader" />
+    <None Include="res\shader\01_BlackHole\composite_frag7.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag8.0.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag9.0.shader" />
+    <None Include="res\shader\01_BlackHole\smaa_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\sharpen_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_frag_debug.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_frag6.0.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\taa_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\velocity_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\TAA\velocity_ver.shader" />
+    <None Include="res\shader\01_BlackHole\blackhole_frag12.0.shader" />
   </ItemGroup>
 </Project>
