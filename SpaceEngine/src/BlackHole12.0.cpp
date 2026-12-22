@@ -25,7 +25,7 @@
 #include "Shader.h"
 #include "TaaRenderer.h"
 
-//#ifdef SHIP_BLACKHOLE_12_0
+#ifdef SHIP_BLACKHOLE_12_0
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void processInput(GLFWwindow* window);
@@ -597,4 +597,4 @@ unsigned int MakeHDRTarget(int width, int height)
 }
 
 
-//#endif
+#endif

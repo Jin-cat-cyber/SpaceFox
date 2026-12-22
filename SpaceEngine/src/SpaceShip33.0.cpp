@@ -12,6 +12,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <cmath>
 
 #include "camera_ver2.h"
 #include "Model.h"
@@ -35,8 +36,9 @@
 #include "SMAA.h"
 #include "BloomMip.h"
 #include "BlackHoleScene.h"
+#include "TaaRenderer.h"
 
-#ifdef SHIP_33_0
+//#ifdef SHIP_33_0
 #include <stb_image.h>
 
 
@@ -431,6 +433,13 @@ int main()
     BlackHole blackHole;
     blackHole.Init();
 
+    // TAA：与黑洞 demo 12.0 同一套 TaaRenderer（投影抖动 / 历史 / 邻域夹持）
+    TaaRenderer taaRenderer;
+    taaRenderer.Init("res/shader/00_SpaceShip/TAA", windowwidth, windowheight);
+    glm::mat4 taaPrevShipModel = glm::mat4(1.0f);   // 上一帧 spaceshipModel，舰体速度用
+    int taaWidth = windowwidth;
+    int taaHeight = windowheight;   // 主循环里检测窗口尺寸变化
+
     // then before rendering, configure the viewport to the original framebuffer's screen dimensions
     int scrWidth, scrHeight;
     glfwGetFramebufferSize(window, &scrWidth, &scrHeight);
@@ -473,6 +482,14 @@ int main()
         // 输入管理
         processInput(window);
 
+        // 窗口尺寸变化时， TAA 模块自己重建历史/深度/速度资源
+        if (windowwidth != taaWidth || windowheight != taaHeight)
+        {
+            taaRenderer.Resize(windowwidth, windowheight);
+			taaWidth = windowwidth;
+            taaHeight = windowheight;
+        }
+
         // ---- 固定步长物理：把真实帧时间切成若干个 FIXED_DT ----
         float alpha = 0.0f;
         const int stepCount = ship.AdvanceFixed(physAccum, deltaTime, alpha);
@@ -497,6 +514,8 @@ int main()
 
             if (wstep.teleport)
             {
+                taaRenderer.ResetHistory();     // 整屏平移：每个像素看到的表面都换了
+                
                 // 舰体位移 delta。相机要不要跟着位移只看模式：只有跟随模式的
                 // 相机锚在舰身上（下面那个相机块自身就被 if (currentMode ==
                 // MODE_FOLLOW) 包着），另外两种模式的相机是玩家自己的
@@ -737,10 +756,12 @@ int main()
         //glm::mat4 projection = glm::perspective(glm::radians(camera.Fov), aspect, 0.1f, 2000.0f);
         //glm::mat4 view = camera.GetViewMatrix();
 
-                // FOV 冲击：闪现前后把视场角收紧 Φ，再放回来，读作一次推镜。
+        // FOV 冲击：闪现前后把视场角收紧 Φ，再放回来，读作一次推镜。
+        const float fovEff = camera.Fov - warp_sc::FOV_KICK * (WARP_DISTANCE / 100.0f) *
+            warp_sc::fovKick(gWarp.tau) * camGate;
+
         glm::mat4 projection = glm::perspective(
-            glm::radians(camera.Fov - warp_sc::FOV_KICK * (WARP_DISTANCE / 100.0f) * warp_sc::fovKick(gWarp.tau) * camGate),
-            aspect, 0.1f, 2000.0f);
+            glm::radians(fovEff), aspect, 0.1f, 2000.0f);
 
         // 短促抖动：沿 heading 的一个位移脉冲。**只在本帧的 view 上生效，用完立刻还原。**
         // 绝不能把它留在 camera.Position 里 —— 跟随阻尼下一帧会从"被抖过的位置"起步，
@@ -749,20 +770,20 @@ int main()
             ship.RenderForward(alpha) * (warp_sc::SHAKE_AMT * (WARP_DISTANCE / 100.0f) * warp_sc::shakeEnvelope(gWarp.tau) * camGate);
         camera.Position += camShake;
         glm::mat4 view = camera.GetViewMatrix();
+        
+        // ===== TAA：亚像素抖动与时间维快照 =====
+        TaaRenderer::FrameInput taaFrame;
+        taaFrame.view = view;
+        taaFrame.projection = projection;
+        taaFrame.cameraPosition = camera.Position;      // 抖动后的位置，和 view 一致
+        taaFrame.tanHalfFov = std::tan(glm::radians(fovEff) * 0.5f);
+        taaFrame.aspect = aspect;
+        projection = taaRenderer.BeginFrame(taaFrame);
+
         camera.Position -= camShake;
 
 
-        // ===== G-Buffer Pass =====
-
-        // === 几何 Pass: Planet === (火星改前向渲染，不再进 G-Buffer)
-        //gBufferPlanetShader.use();
-        //gBufferPlanetShader.setMat4("projection", projection);
-        //gBufferPlanetShader.setMat4("view", view);
-        //glm::mat4 model = glm::mat4(1.0f);
-        //model = glm::translate(model, planetPosition);
-        //model = glm::scale(model, planetScale);
-        //gBufferPlanetShader.setMat4("model", model);
-        //planet.Draw(gBufferPlanetShader);
+       
 
         // === G-Buffer Pass: Asteroids ===
         gBufferAsteroidShader.use();
@@ -1247,6 +1268,20 @@ int main()
                 shockOut ? shipWireModel : pillarPlane, windowwidth, windowheight, quadVAO);
         }
 
+        // ===== TAA：舰体速度 prepass =====
+        taaRenderer.RenderVelocity(spaceshipModel, taaPrevShipModel, hdrDepthTex,
+            [&](Shader& velocityShader)
+            {
+                spaceship.Draw(velocityShader);
+            });
+
+        // ===== TAA：时间维重建 =====
+        taaRenderer.Resolve(hdrFBO, hdrColorBuffer, hdrDepthTex, quadVAO);
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LESS);
+        glDisable(GL_BLEND);
+
         // ===== 后处理 =====
         bloommip::Pass(bloomDownShader, bloomUpShader, hdrColorBuffer, quadVAO);
 
@@ -1285,6 +1320,11 @@ int main()
         else glDisable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); // 恢复默认混合函数
 
+        // ===== TAA：本帧归档为下一帧的历史 =====
+        taaPrevShipModel = spaceshipModel;
+        taaRenderer.EndFrame(hdrFBO);
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
@@ -1299,6 +1339,8 @@ int main()
     // 说明：本工程退出时原本只删 VAO/VBO、纹理交给驱动回收；这一行是"谁创建谁释放"的补全，
     //       将来若要做"重建偏折表"也会用到黑黑洞的 Release。
     blackHole.Release();
+
+    taaRenderer.Shutdown();  // 关闭 TAA 渲染器（必须在上下文销毁前）
 
     glfwTerminate(); // 清理并关闭GLFW
     return 0;
@@ -2304,4 +2346,4 @@ void RockViewFrustumCull(GLFWwindow* window, const glm::vec3& lightPos)
 
 
 
-#endif
+//#endif
