@@ -290,6 +290,12 @@
     <ClCompile Include="src\BlackHole12.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\SpaceShip34.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SpaceShip35.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="res\shader\00_SpaceShip\G_buffer\gBuffer_asteroid_frag.shader" />
@@ -419,5 +425,8 @@
     <None Include="res\shader\00_SpaceShip\TAA\velocity_frag.shader" />
     <None Include="res\shader\00_SpaceShip\TAA\velocity_ver.shader" />
     <None Include="res\shader\01_BlackHole\blackhole_frag12.0.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_frag_scene2.0.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_frag_combine.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_frag_combine1.B.shader" />
   </ItemGroup>
 </Project>

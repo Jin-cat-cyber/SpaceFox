@@ -89,6 +89,8 @@
     <ClCompile Include="src\SpaceShip32.0.cpp" />
     <ClCompile Include="src\SpaceShip33.0.cpp" />
     <ClCompile Include="src\BlackHole12.0.cpp" />
+    <ClCompile Include="src\SpaceShip34.0.cpp" />
+    <ClCompile Include="src\SpaceShip35.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip20.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip21.0.cpp" />
     <ClCompile Include="src\SpaceShip\SpaceShip22.0.cpp" />
@@ -129,8 +131,11 @@
     <None Include="res\shader\01_BlackHole\blackhole_frag5.0.shader" />
     <None Include="res\shader\01_BlackHole\blackhole_frag6.0.shader" />
     <None Include="res\shader\01_BlackHole\blackhole_frag8.0.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_frag_combine1.B.shader" />
     <None Include="res\shader\01_BlackHole\composite_frag7.0.shader" />
     <None Include="res\shader\01_BlackHole\smaa_ver.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_frag_combine.shader" />
+    <None Include="res\shader\02_BlackHole\blackhole_frag_scene2.0.shader" />
     <None Include="res\shader\02_BlackHole\blackhole_frag_scene.shader" />
     <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\defer_light_ssao_frag4.0.shader" />
     <None Include="res\shader\00_SpaceShip\Deferred_Shading2.0\deferred_lighting_frag.shader" />
