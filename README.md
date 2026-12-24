@@ -2,7 +2,24 @@
 
 面向太空场景的个人专能渲染引擎，使用 C++17、OpenGL 3.3 Core 和 GLSL 开发。项目目标不是构建通用游戏引擎，而是围绕太空场景持续打磨渲染管线、模块组织、视觉效果和调试流程。
 
-> 演示视频与截图：建议替换为 Bilibili 视频链接，或在 `docs/media/` 放置压缩后的 GIF/PNG。
+> 演示视频：待补充 Bilibili 链接。以下为当前引擎画面截图。
+
+## 画面预览
+
+<table>
+  <tr>
+    <td align="center"><img src="sence_img/双星引力井.png" width="100%" alt="双星引力井"><br><sub>双星引力井</sub></td>
+    <td align="center"><img src="sence_img/史瓦西之眼.png" width="100%" alt="史瓦西之眼"><br><sub>史瓦西之眼</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="sence_img/日冕行动1.png" width="100%" alt="日冕行动 1"><br><sub>日冕行动 1</sub></td>
+    <td align="center"><img src="sence_img/日冕行动2.png" width="100%" alt="日冕行动 2"><br><sub>日冕行动 2</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="sence_img/日冕行动3.png" width="100%" alt="日冕行动 3"><br><sub>日冕行动 3</sub></td>
+    <td align="center"><img src="sence_img/日冕行动4.png" width="100%" alt="日冕行动 4"><br><sub>日冕行动 4</sub></td>
+  </tr>
+</table>
 
 ## 功能概览
 
@@ -23,6 +40,7 @@ SpaceEngine/
   res/model/        模型资源（未随仓库提交）
   res/texture/      贴图与 HDR 资源（未随仓库提交）
   doc/              技术报告、计划书、手册与专题文档
+sence_img/          画面截图（README 展示用）
 ```
 
 ## 构建
