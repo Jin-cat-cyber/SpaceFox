@@ -56,10 +56,12 @@ sence_img/          画面截图（README 展示用）
 
 ## 文档
 
-- `doc/TAA/README.md`：TAA 版本、实验与根因记录
 - `doc/BlackHole/README.md`：黑洞专题文档索引
-- `doc/整体框架/README.md`：工程架构与复习路线
+- `doc/整体框架/模块地图.md`：当前主线模块地图、状态归属与帧顺序
 - `doc/Tech_finding_Report/`：其他子系统的技术报告
+- `doc/Proposal/`：计划书
+- `doc/Manual/`：参数与调参手册
+- `doc/DS_Memory/`：跨会话记忆和状态归档
 
 ## 许可
 

@@ -7,6 +7,21 @@
 
 #include <glm/glm.hpp>
 
+//  SMAA 的实现在这里；GL 句柄与三个观感常量由本模块自己持有（文件级内部状态）。
+//  调用方只需要 Init / Release / Pass，不需要也不应该直接访问这些句柄。
+//  本模块只做“建资源 / 删资源 / 两遍 + 两次 blit”，不缓存任何帧内量。
+namespace
+{
+    unsigned int smaaFBO[2] = { 0, 0 };
+    unsigned int smaaColorBuffer[2] = { 0, 0 };
+    unsigned int smaaEdgeFBO = 0;
+    unsigned int smaaEdgeTex = 0;
+
+    constexpr float SMAA_THRESHOLD = 0.06f;
+    constexpr float SMAA_LOCAL_CONTRAST = 0.15f;
+    constexpr int   SMAA_MAX_STEPS = 8;
+}
+
 //  SMAA 的实现在这里；资源（smaaFBO / smaaColorBuffer / smaaEdgeFBO / smaaEdgeTex）与三个观感
 //  常量都在 Globals.h。本模块只做"建资源 / 删资源 / 两遍 + 两次 blit"，不缓存任何帧内量。
 

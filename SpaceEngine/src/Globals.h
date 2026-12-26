@@ -110,18 +110,8 @@ inline unsigned int gDepthRBO = 0;
 
 
 //  ===== SMAA（形态学抗锯齿）：两遍全屏 + 两次 blit，作用在【合成之后的 LDR 图】上 =====
-//  为什么吃 LDR：阈值是按亮度定的绝对量（0.06 = 亮度差 6%），tonemap + gamma 之后的图才是
-//  感知均匀的 [0,1]；混合也是感知混合（把 10.0 的高光混进 0.05 的暗部会读成"边缘发光"）。
-//  为什么用 blit 进出默认帧缓冲：这样不必改共享的 PostProcess.{h,cpp}，合成照旧写默认帧缓冲。
-inline unsigned int smaaFBO[2] = { 0, 0 };          // [0] = 输入副本，[1] = 混合输出
-inline unsigned int smaaColorBuffer[2] = { 0, 0 };
-inline unsigned int smaaEdgeFBO = 0;
-inline unsigned int smaaEdgeTex = 0;
-
-//  观感常量：要调就调这三个（写法与工程里 `const int samples = 4;` 一致）
-inline constexpr float SMAA_THRESHOLD = 0.06f;       // 边缘阈值：亮度差超过它才算边。高了边不够、低了连纹理一起磨
-inline constexpr float SMAA_LOCAL_CONTRAST = 0.15f;  // 局部对比自适应：亮处把阈值抬高；0 = 关闭
-inline constexpr int   SMAA_MAX_STEPS = 8;           // 第二遍的搜索步数上限（主要开销旋钮）
+//  SMAA 的 GL 资源与三个观感常量已收归 SMAA.cpp（2026-12-26）。
+//  这里不再暴露 smaaFBO / smaaColorBuffer / smaaEdgeFBO / smaaEdgeTex / SMAA_*。
 
 
 // ===== PBR 离屏资源（inline：跨 TU 单实例）=====

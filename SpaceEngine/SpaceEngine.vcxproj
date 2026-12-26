@@ -304,8 +304,8 @@
     <LibraryPath>$(LibraryPath);C:\Users\35718\Desktop\Kyle_Libs\Libs</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(IncludePath);C:\Users\35718\Desktop\My_Libs\Include</IncludePath>
-    <LibraryPath>$(LibraryPath);C:\Users\35718\Desktop\My_Libs\Libs</LibraryPath>
+    <IncludePath>$(IncludePath);C:\Users\35718\Desktop\Kyle_Libs\Include</IncludePath>
+    <LibraryPath>$(LibraryPath);C:\Users\35718\Desktop\Kyle_Libs\Libs</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
