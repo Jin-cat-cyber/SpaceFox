@@ -403,8 +403,7 @@ int main()
     FrameQuadInit(quadVAO, quadVBO);
 
     // =============================================
-    // 天空盒顶点数据绑定
-    unsigned int skyboxVAO, skyboxVBO;
+    // 天空盒：VAO/VBO 由 Skybox 自己创建并持有
 
 
     // 天空盒改用 IBL 生成的 envCubemap（SpaceBox 在 IBL 生成之后创建）
@@ -427,7 +426,7 @@ int main()
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
     // 天空盒改用 IBL 生成的 envCubemap（天空与光照环境统一）
-    Skybox SpaceBox(skyboxVAO, skyboxVBO, envCubemap);
+    Skybox SpaceBox(envCubemap);
 
     // 黑洞：构造只装数据（不做 GL 调用）；Init 建偏折表并上传纹理，所以必须在这里。
     BlackHole blackHole;
@@ -1339,8 +1338,7 @@ int main()
     glDeleteVertexArrays(1, &starVAO);
     glDeleteBuffers(1, &starVBO);
     glDeleteBuffers(1, &starEBO);
-    glDeleteVertexArrays(1, &skyboxVAO);
-    glDeleteBuffers(1, &skyboxVBO);
+    SpaceBox.Release();
 
     // 必须在 glfwTerminate() 之前：之后 GL 上下文已销毁，glDeleteTextures 无效。
     // 说明：本工程退出时原本只删 VAO/VBO、纹理交给驱动回收；这一行是"谁创建谁释放"的补全，

@@ -4,10 +4,18 @@ Skybox::Skybox() : skyboxVAO(0), skyboxVBO(0), cubemapTexture(0)
 {
 }
 
+// 旧构造函数，兼容老版本
 Skybox::Skybox(unsigned int& SkyboxVAO, unsigned int& SkyboxVBO, unsigned int& CubemapTexture) :
 	skyboxVAO(SkyboxVAO), skyboxVBO(SkyboxVBO), cubemapTexture(CubemapTexture)
 {
 	SkyboxInit();
+}
+
+// 新构造函数
+Skybox::Skybox(unsigned int CubemapTexture) :
+    skyboxVAO(0), skyboxVBO(0), cubemapTexture(CubemapTexture)
+{
+    SkyboxInit();
 }
 
 void Skybox::SkyboxInit()
@@ -66,6 +74,19 @@ void Skybox::SkyboxInit()
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 
     glBindVertexArray(0);
+}
+
+void Skybox::Release()
+{
+    if (skyboxVAO) {
+        glDeleteVertexArrays(1, &skyboxVAO);
+        skyboxVAO = 0;
+    }
+    if (skyboxVBO) {
+        glDeleteBuffers(1, &skyboxVBO);
+        skyboxVBO = 0;
+    }
+    // cubemapTexture 由 IBL/环境贴图一侧持有，这里只借用，不删除。
 }
 
 void Skybox::SkyboxRender(Shader& spaceboxShader, Camera_ver2& camera, const glm::mat4& projection)
