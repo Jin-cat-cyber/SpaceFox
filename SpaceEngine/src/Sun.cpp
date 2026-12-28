@@ -2,9 +2,16 @@
 #include "Globals.h"
 
 Sun::Sun() :
-	starVAO(0), starVBO(0), starEBO(0), coronaQuadVAO(0), coronaQuadVBO(0)
+    starVAO(0), starVBO(0), starEBO(0),
+    coronaQuadVAO(0), coronaQuadVBO(0),
+    lensQuadVAO(0), lensQuadVBO(0),
+    volQuadVAO(0), volQuadVBO(0)
 {
     BallGenerate();
+    CoreInit();
+    CoronaQuadInit();
+    LensQuadInit();
+    VolQuadInit();
 }
 
 
@@ -20,6 +27,48 @@ Sun::Sun(unsigned int& StarVAO, unsigned int& StarVBO, unsigned int& StarEBO,
     VolQuadInit();
 }
 
+void Sun::Release()
+{
+    if (starVAO) {
+        glDeleteVertexArrays(1, &starVAO);
+        starVAO = 0;
+    }
+    if (starVBO) {
+        glDeleteVertexArrays(1, &starVBO);
+        starVBO = 0;
+    }
+    if (starEBO) {
+        glDeleteVertexArrays(1, &starEBO);
+        starEBO = 0;
+    }
+
+    if (coronaQuadVAO) {
+        glDeleteVertexArrays(1, &coronaQuadVAO);
+        coronaQuadVAO = 0;
+    }
+    if (coronaQuadVBO) {
+        glDeleteVertexArrays(1, &coronaQuadVBO);
+        coronaQuadVBO = 0;
+    }
+
+    if (lensQuadVAO) {
+        glDeleteVertexArrays(1, &lensQuadVAO);
+        lensQuadVAO = 0;
+    }
+    if (lensQuadVBO) {
+        glDeleteVertexArrays(1, &lensQuadVBO);
+        lensQuadVBO = 0;
+    }
+
+    if (volQuadVAO) {
+        glDeleteVertexArrays(1, &volQuadVAO);
+        volQuadVAO = 0;
+    }
+    if (volQuadVBO) {
+        glDeleteVertexArrays(1, &volQuadVBO);
+        volQuadVBO = 0;
+    }
+}
 
 void Sun::BallGenerate()
 {

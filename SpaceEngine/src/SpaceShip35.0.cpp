@@ -376,25 +376,8 @@ int main()
 
 
     // =======================================================
-    // 程序化生成恒星顶点数据
-    // 球体顶点数据
-    std::vector<float> starVertices;
-    std::vector<unsigned int> starIndices;
-    // 生成球体顶点数据（可以使用UV球体或其他方法）
-    const unsigned int X_SEGMENTS = 64;
-    const unsigned int Y_SEGMENTS = 64;
-    const float PI = 3.14159265359f;
-    BallGenerate(starVertices, starIndices, X_SEGMENTS, Y_SEGMENTS, PI);
-
-
-    // 恒星 VAO, VBO, EBO
-    unsigned int starVAO, starVBO, starEBO;
-
-    // 日冕公告板顶点数据
-    unsigned int coronaQuadVAO, coronaQuadVBO;
-
-    // 创建恒星对象
-    Sun Sun(starVAO, starVBO, starEBO, coronaQuadVAO, coronaQuadVBO);
+    // 恒星对象：VAO/VBO/EBO 与日冕、镜头、体积四边形由 Sun 自己创建并持有
+    Sun Sun;
 
 
     // =============================================
@@ -1335,9 +1318,7 @@ int main()
         glfwPollEvents();
     }
 
-    glDeleteVertexArrays(1, &starVAO);
-    glDeleteBuffers(1, &starVBO);
-    glDeleteBuffers(1, &starEBO);
+    Sun.Release();
     SpaceBox.Release();
 
     // 必须在 glfwTerminate() 之前：之后 GL 上下文已销毁，glDeleteTextures 无效。

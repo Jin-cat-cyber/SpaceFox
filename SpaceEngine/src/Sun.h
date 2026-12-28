@@ -47,7 +47,9 @@ public:
     glm::vec3 coreColor = glm::vec3(1.0f, 0.75f, 0.4f); 
 
 
+    // 当前主线：构造时创建并持有 VAO/VBO/EBO 与日冕、镜头、体积四边形
     Sun();
+    // 旧版本兼容构造：保留原签名，旧 SpaceShipXX 仍可使用
     Sun(unsigned int& starVAO, unsigned int& starVBO, unsigned int& starEBO, 
         unsigned int& coronaQuadVAO, unsigned int& coronaQuadVBO);
 
@@ -56,6 +58,7 @@ public:
 	void CoronaQuadInit();
     void LensQuadInit();
 	void VolQuadInit();
+    void Release();
 
     void SunRender(Shader& sunCoreShader, Shader& sunCoronaShader, Shader& CoreCoronaShader, Shader& sunGlowShader,
         const Camera_ver2& camera, const glm::mat4& projection, const glm::mat4& view);
