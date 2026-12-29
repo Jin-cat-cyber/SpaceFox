@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\DebugView.h" />
     <ClInclude Include="src\BlackHoleScene.h" />
     <ClInclude Include="src\BloomMip.h" />
     <ClInclude Include="src\Camera.h" />
@@ -54,17 +55,10 @@
     <ClInclude Include="src\WarpTuning.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\BlackHole10.0.cpp" />
-    <ClCompile Include="src\BlackHole6.0.cpp" />
+    <ClCompile Include="src\DebugView.cpp" />
     <ClCompile Include="src\BlackHole7.0.cpp" />
-    <ClCompile Include="src\BlackHole8.0.cpp" />
-    <ClCompile Include="src\BlackHole9.0.cpp" />
     <ClCompile Include="src\BlackHoleScene.cpp" />
-    <ClCompile Include="src\BlackHole3.0.cpp" />
     <ClCompile Include="src\BloomMip.cpp" />
-    <ClCompile Include="src\BlackHole.cpp" />
-    <ClCompile Include="src\BlackHole2.0.cpp" />
-    <ClCompile Include="src\BlackHole4.0.cpp" />
     <ClCompile Include="src\Camera.cpp" />
     <ClCompile Include="src\Camera_ver2.cpp" />
     <ClCompile Include="src\Debug_Shader.cpp" />
@@ -85,26 +79,12 @@
     <ClCompile Include="src\SpaceShip29.0.cpp" />
     <ClCompile Include="src\SpaceShip30.0.cpp" />
     <ClCompile Include="src\SpaceShip31.0.cpp" />
-    <ClCompile Include="src\BlackHole5.0.cpp" />
     <ClCompile Include="src\SpaceShip32.0.cpp" />
     <ClCompile Include="src\SpaceShip33.0.cpp" />
     <ClCompile Include="src\BlackHole12.0.cpp" />
     <ClCompile Include="src\SpaceShip34.0.cpp" />
     <ClCompile Include="src\SpaceShip35.0.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip20.0.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip21.0.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip22.0.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip22.A.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip23.0.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip23.A.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip24.0.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip24.A.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip24.B.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip24.C.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip24.D.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip24.E.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip25.0.cpp" />
-    <ClCompile Include="src\SpaceShip\SpaceShip26.0.cpp" />
+    <ClCompile Include="src\SpaceShip36.0.cpp" />
     <ClCompile Include="src\SpaceShip27.0.cpp" />
     <ClCompile Include="src\SpaceShip27.A.cpp" />
     <ClCompile Include="src\SpaceShip27.B.cpp" />
@@ -118,6 +98,8 @@
   <ItemGroup>
     <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_frag.shader" />
     <None Include="res\shader\00_SpaceShip\Atmosphere\atmo_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Debug\DebugView_frag.shader" />
+    <None Include="res\shader\00_SpaceShip\Debug\DebugView_ver.shader" />
     <None Include="res\shader\00_SpaceShip\TAA\sharpen_frag.shader" />
     <None Include="res\shader\00_SpaceShip\TAA\taa_frag.shader" />
     <None Include="res\shader\00_SpaceShip\TAA\taa_frag6.0.shader" />

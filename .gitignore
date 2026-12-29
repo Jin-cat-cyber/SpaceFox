@@ -2,8 +2,8 @@
 .vs/
 
 # 编译产物
-Debug/
-Release/
+/Debug/
+/Release/
 x64/
 *.exe
 *.obj

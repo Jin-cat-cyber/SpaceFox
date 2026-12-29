@@ -114,6 +114,9 @@
     <ClInclude Include="src\TaaRenderer.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="src\DebugView.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Camera.cpp">
@@ -167,48 +170,6 @@
     <ClCompile Include="src\SMAA.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip20.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip21.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip22.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip22.A.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip23.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip23.A.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip24.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip24.A.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip24.B.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip24.C.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip24.D.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip24.E.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip25.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\SpaceShip\SpaceShip26.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="src\SpaceShip27.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
@@ -233,19 +194,7 @@
     <ClCompile Include="src\WarpDebris.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\BlackHole.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BlackHole2.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BlackHole4.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="src\BloomMip.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BlackHole3.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\SpaceShip29.0.cpp">
@@ -260,22 +209,7 @@
     <ClCompile Include="src\SpaceShip31.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\BlackHole5.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BlackHole6.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="src\BlackHole7.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BlackHole8.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BlackHole9.0.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\BlackHole10.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\SpaceShip32.0.cpp">
@@ -294,6 +228,12 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\SpaceShip35.0.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\DebugView.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SpaceShip36.0.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -428,5 +368,7 @@
     <None Include="res\shader\02_BlackHole\blackhole_frag_scene2.0.shader" />
     <None Include="res\shader\02_BlackHole\blackhole_frag_combine.shader" />
     <None Include="res\shader\02_BlackHole\blackhole_frag_combine1.B.shader" />
+    <None Include="res\shader\00_SpaceShip\Debug\DebugView_ver.shader" />
+    <None Include="res\shader\00_SpaceShip\Debug\DebugView_frag.shader" />
   </ItemGroup>
 </Project>

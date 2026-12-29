@@ -38,7 +38,7 @@
 #include "BlackHoleScene.h"
 #include "TaaRenderer.h"
 
-//#ifdef SHIP_33_0
+#ifdef SHIP_35_0
 #include <stb_image.h>
 
 
@@ -2332,4 +2332,4 @@ void RockViewFrustumCull(GLFWwindow* window, const glm::vec3& lightPos)
 
 
 
-//#endif
+#endif

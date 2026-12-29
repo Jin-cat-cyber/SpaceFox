@@ -6,7 +6,7 @@ in vec2 TexCoords;
 uniform sampler2D gPosition;
 uniform sampler2D gNormal;
 uniform sampler2D gAlbedo;   // rgb=albedo, a=metallic
-uniform sampler2D gPBR;      // r=roughness, g=ao, a=emission
+uniform sampler2D gPBR;      // r=roughness, g=ao, b=subpixel coverage, a=emission
 uniform sampler2D ssao;
 uniform samplerCube irradianceMap;
 uniform samplerCube prefilterMap;

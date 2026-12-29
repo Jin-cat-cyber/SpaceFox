@@ -94,6 +94,10 @@ public:
     // 把 cur 状态复制成 prev 状态；frameIndex 加一；reset 清零。
     void EndFrame(unsigned int targetFBO);
 
+    // 只读调试视图：返回的纹理仍由 TaaRenderer 持有，调用方不能删除或改写。
+    unsigned int DebugVelocityTexture() const { return velocityTex; }
+    unsigned int DebugHistoryTexture() const { return historyColor[historyRead]; }
+
 private:
     // 只删除本模块的 FBO/纹理，不删 shader。
     // Resize 和 Shutdown 都复用它。
