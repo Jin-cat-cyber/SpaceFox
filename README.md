@@ -58,6 +58,8 @@ sence_img/          画面截图（README 展示用）
 
 - `doc/BlackHole/README.md`：黑洞专题文档索引
 - `doc/整体框架/模块地图.md`：当前主线模块地图、状态归属与帧顺序
+- `doc/整体框架/渲染帧流程.md`：一帧内的阶段顺序、TAA 调用点和缓冲区依赖
+- `doc/整体框架/模块接口规范.md`：生命周期、资源归属、接口兼容与扩展约定
 - `doc/Tech_finding_Report/`：其他子系统的技术报告
 - `doc/Proposal/`：计划书
 - `doc/Manual/`：参数与调参手册
